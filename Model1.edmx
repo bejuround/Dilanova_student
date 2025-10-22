@@ -1,0 +1,570 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище STUDENT_PERFORMANCEModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="GROUPP">
+          <Key>
+            <PropertyRef Name="GROUP_ID" />
+          </Key>
+          <Property Name="GROUP_ID" Type="int" Nullable="false" />
+          <Property Name="GROUP_TITLE" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="GROUP_DATE" Type="date" Nullable="false" />
+          <Property Name="COUNT_STUDENT" Type="int" Nullable="false" />
+          <Property Name="PULPIT_ID" Type="int" Nullable="false" />
+          <Property Name="COURSE" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PULPIT">
+          <Key>
+            <PropertyRef Name="PULPIT_ID" />
+          </Key>
+          <Property Name="PULPIT_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PULPIT_NAME" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="ROOM_NUMBER" Type="int" Nullable="false" />
+          <Property Name="TELEPHONE" Type="nvarchar(max)" />
+          <Property Name="COUNT_TEACHER" Type="int" />
+        </EntityType>
+        <EntityType Name="REPORTCART">
+          <Key>
+            <PropertyRef Name="REPORTCART_ID" />
+          </Key>
+          <Property Name="REPORTCART_ID" Type="int" Nullable="false" />
+          <Property Name="PULPIT_ID" Type="int" Nullable="false" />
+          <Property Name="STUDENT_ID" Type="int" Nullable="false" />
+          <Property Name="GROUP_ID" Type="int" Nullable="false" />
+          <Property Name="ACADEMIC_YEAR" Type="date" Nullable="false" />
+          <Property Name="SEMESTER" Type="int" Nullable="false" />
+          <Property Name="GRADE" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="STUDENT">
+          <Key>
+            <PropertyRef Name="STUDENT_ID" />
+          </Key>
+          <Property Name="STUDENT_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SURNAME_STUDENT" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="NAME_STUDENT" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="PATRONYMIC_STUDENT" Type="nvarchar(max)" />
+          <Property Name="BIRTHDATE_STUDENT" Type="date" />
+          <Property Name="GENDER" Type="nvarchar(max)" />
+          <Property Name="ADRESS_STUDENT" Type="nvarchar(max)" />
+          <Property Name="GROUP_ID" Type="int" />
+          <Property Name="CITY" Type="nvarchar(max)" />
+          <Property Name="TELEPHONE_STUDENT" Type="nvarchar(max)" />
+          <Property Name="PhotoPath" Type="nvarchar" MaxLength="1000" />
+        </EntityType>
+        <EntityType Name="SUBJECT">
+          <Key>
+            <PropertyRef Name="SUBJECT_ID" />
+          </Key>
+          <Property Name="SUBJECT_ID" Type="int" Nullable="false" />
+          <Property Name="PULPIT_ID" Type="int" Nullable="false" />
+          <Property Name="SUBJECT_TITLE" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="COUNT_TIME" Type="int" Nullable="false" />
+          <Property Name="TYPE_CONTROL" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="TEACHER_ID" Type="int" />
+        </EntityType>
+        <EntityType Name="TEACHER">
+          <Key>
+            <PropertyRef Name="TEACHER_ID" />
+          </Key>
+          <Property Name="TEACHER_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PULPIT_ID" Type="int" />
+          <Property Name="SURNAME_TEACHER" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="NAME_TEACHER" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="PATRONYMIC_TEACHER" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="BIRTHDATE_TEACHER" Type="date" Nullable="false" />
+          <Property Name="WORKDATE_TEACHER" Type="date" Nullable="false" />
+          <Property Name="TEACHER_WORK" Type="int" StoreGeneratedPattern="Computed" />
+          <Property Name="TEACHER_TITLE" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="GENDER_TEACHER" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="ADRESS_TEACHER" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="CITY_TEACHER" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="TELEPHONE_TEACHER" Type="nvarchar(max)" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__TEACHER__TEACHER__3A81B327">
+          <End Role="PULPIT" Type="Self.PULPIT" Multiplicity="0..1" />
+          <End Role="TEACHER" Type="Self.TEACHER" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PULPIT">
+              <PropertyRef Name="PULPIT_ID" />
+            </Principal>
+            <Dependent Role="TEACHER">
+              <PropertyRef Name="PULPIT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GROUPP_PULPIT">
+          <End Role="PULPIT" Type="Self.PULPIT" Multiplicity="1" />
+          <End Role="GROUPP" Type="Self.GROUPP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PULPIT">
+              <PropertyRef Name="PULPIT_ID" />
+            </Principal>
+            <Dependent Role="GROUPP">
+              <PropertyRef Name="PULPIT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_REPORTCART_GROUPP">
+          <End Role="GROUPP" Type="Self.GROUPP" Multiplicity="1" />
+          <End Role="REPORTCART" Type="Self.REPORTCART" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPP">
+              <PropertyRef Name="GROUP_ID" />
+            </Principal>
+            <Dependent Role="REPORTCART">
+              <PropertyRef Name="GROUP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_REPORTCART_PULPIT">
+          <End Role="PULPIT" Type="Self.PULPIT" Multiplicity="1" />
+          <End Role="REPORTCART" Type="Self.REPORTCART" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PULPIT">
+              <PropertyRef Name="PULPIT_ID" />
+            </Principal>
+            <Dependent Role="REPORTCART">
+              <PropertyRef Name="PULPIT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_REPORTCART_STUDENT1">
+          <End Role="STUDENT" Type="Self.STUDENT" Multiplicity="1" />
+          <End Role="REPORTCART" Type="Self.REPORTCART" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT">
+              <PropertyRef Name="STUDENT_ID" />
+            </Principal>
+            <Dependent Role="REPORTCART">
+              <PropertyRef Name="STUDENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_STUDENT_GROUPP">
+          <End Role="GROUPP" Type="Self.GROUPP" Multiplicity="0..1" />
+          <End Role="STUDENT" Type="Self.STUDENT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPP">
+              <PropertyRef Name="GROUP_ID" />
+            </Principal>
+            <Dependent Role="STUDENT">
+              <PropertyRef Name="GROUP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SUBJECT_PULPIT">
+          <End Role="PULPIT" Type="Self.PULPIT" Multiplicity="1" />
+          <End Role="SUBJECT" Type="Self.SUBJECT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PULPIT">
+              <PropertyRef Name="PULPIT_ID" />
+            </Principal>
+            <Dependent Role="SUBJECT">
+              <PropertyRef Name="PULPIT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SUBJECT_TEACHER">
+          <End Role="TEACHER" Type="Self.TEACHER" Multiplicity="0..1" />
+          <End Role="SUBJECT" Type="Self.SUBJECT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEACHER">
+              <PropertyRef Name="TEACHER_ID" />
+            </Principal>
+            <Dependent Role="SUBJECT">
+              <PropertyRef Name="TEACHER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище STUDENT_PERFORMANCEModelContainer">
+          <EntitySet Name="GROUPP" EntityType="Self.GROUPP" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PULPIT" EntityType="Self.PULPIT" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="REPORTCART" EntityType="Self.REPORTCART" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="STUDENT" EntityType="Self.STUDENT" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SUBJECT" EntityType="Self.SUBJECT" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TEACHER" EntityType="Self.TEACHER" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__TEACHER__TEACHER__3A81B327" Association="Self.FK__TEACHER__TEACHER__3A81B327">
+            <End Role="PULPIT" EntitySet="PULPIT" />
+            <End Role="TEACHER" EntitySet="TEACHER" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GROUPP_PULPIT" Association="Self.FK_GROUPP_PULPIT">
+            <End Role="PULPIT" EntitySet="PULPIT" />
+            <End Role="GROUPP" EntitySet="GROUPP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_REPORTCART_GROUPP" Association="Self.FK_REPORTCART_GROUPP">
+            <End Role="GROUPP" EntitySet="GROUPP" />
+            <End Role="REPORTCART" EntitySet="REPORTCART" />
+          </AssociationSet>
+          <AssociationSet Name="FK_REPORTCART_PULPIT" Association="Self.FK_REPORTCART_PULPIT">
+            <End Role="PULPIT" EntitySet="PULPIT" />
+            <End Role="REPORTCART" EntitySet="REPORTCART" />
+          </AssociationSet>
+          <AssociationSet Name="FK_REPORTCART_STUDENT1" Association="Self.FK_REPORTCART_STUDENT1">
+            <End Role="STUDENT" EntitySet="STUDENT" />
+            <End Role="REPORTCART" EntitySet="REPORTCART" />
+          </AssociationSet>
+          <AssociationSet Name="FK_STUDENT_GROUPP" Association="Self.FK_STUDENT_GROUPP">
+            <End Role="GROUPP" EntitySet="GROUPP" />
+            <End Role="STUDENT" EntitySet="STUDENT" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SUBJECT_PULPIT" Association="Self.FK_SUBJECT_PULPIT">
+            <End Role="PULPIT" EntitySet="PULPIT" />
+            <End Role="SUBJECT" EntitySet="SUBJECT" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SUBJECT_TEACHER" Association="Self.FK_SUBJECT_TEACHER">
+            <End Role="TEACHER" EntitySet="TEACHER" />
+            <End Role="SUBJECT" EntitySet="SUBJECT" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="STUDENT_PERFORMANCEModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="GROUPP">
+          <Key>
+            <PropertyRef Name="GROUP_ID" />
+          </Key>
+          <Property Name="GROUP_ID" Type="Int32" Nullable="false" />
+          <Property Name="GROUP_TITLE" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="GROUP_DATE" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="COUNT_STUDENT" Type="Int32" Nullable="false" />
+          <Property Name="PULPIT_ID" Type="Int32" Nullable="false" />
+          <Property Name="COURSE" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="PULPIT" Relationship="Self.FK_GROUPP_PULPIT" FromRole="GROUPP" ToRole="PULPIT" />
+          <NavigationProperty Name="REPORTCART" Relationship="Self.FK_REPORTCART_GROUPP" FromRole="GROUPP" ToRole="REPORTCART" />
+          <NavigationProperty Name="STUDENT" Relationship="Self.FK_STUDENT_GROUPP" FromRole="GROUPP" ToRole="STUDENT" />
+        </EntityType>
+        <EntityType Name="PULPIT">
+          <Key>
+            <PropertyRef Name="PULPIT_ID" />
+          </Key>
+          <Property Name="PULPIT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PULPIT_NAME" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ROOM_NUMBER" Type="Int32" Nullable="false" />
+          <Property Name="TELEPHONE" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="COUNT_TEACHER" Type="Int32" />
+          <NavigationProperty Name="GROUPP" Relationship="Self.FK_GROUPP_PULPIT" FromRole="PULPIT" ToRole="GROUPP" />
+          <NavigationProperty Name="TEACHER" Relationship="Self.FK__TEACHER__TEACHER__3A81B327" FromRole="PULPIT" ToRole="TEACHER" />
+          <NavigationProperty Name="REPORTCART" Relationship="Self.FK_REPORTCART_PULPIT" FromRole="PULPIT" ToRole="REPORTCART" />
+          <NavigationProperty Name="SUBJECT" Relationship="Self.FK_SUBJECT_PULPIT" FromRole="PULPIT" ToRole="SUBJECT" />
+        </EntityType>
+        <EntityType Name="REPORTCART">
+          <Key>
+            <PropertyRef Name="REPORTCART_ID" />
+          </Key>
+          <Property Name="REPORTCART_ID" Type="Int32" Nullable="false" />
+          <Property Name="PULPIT_ID" Type="Int32" Nullable="false" />
+          <Property Name="STUDENT_ID" Type="Int32" Nullable="false" />
+          <Property Name="GROUP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ACADEMIC_YEAR" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="SEMESTER" Type="Int32" Nullable="false" />
+          <Property Name="GRADE" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="GROUPP" Relationship="Self.FK_REPORTCART_GROUPP" FromRole="REPORTCART" ToRole="GROUPP" />
+          <NavigationProperty Name="PULPIT" Relationship="Self.FK_REPORTCART_PULPIT" FromRole="REPORTCART" ToRole="PULPIT" />
+          <NavigationProperty Name="STUDENT" Relationship="Self.FK_REPORTCART_STUDENT1" FromRole="REPORTCART" ToRole="STUDENT" />
+        </EntityType>
+        <EntityType Name="STUDENT">
+          <Key>
+            <PropertyRef Name="STUDENT_ID" />
+          </Key>
+          <Property Name="STUDENT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SURNAME_STUDENT" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NAME_STUDENT" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PATRONYMIC_STUDENT" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="BIRTHDATE_STUDENT" Type="DateTime" Precision="0" />
+          <Property Name="GENDER" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ADRESS_STUDENT" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="GROUP_ID" Type="Int32" />
+          <Property Name="CITY" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TELEPHONE_STUDENT" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PhotoPath" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="GROUPP" Relationship="Self.FK_STUDENT_GROUPP" FromRole="STUDENT" ToRole="GROUPP" />
+          <NavigationProperty Name="REPORTCART" Relationship="Self.FK_REPORTCART_STUDENT1" FromRole="STUDENT" ToRole="REPORTCART" />
+        </EntityType>
+        <EntityType Name="SUBJECT">
+          <Key>
+            <PropertyRef Name="SUBJECT_ID" />
+          </Key>
+          <Property Name="SUBJECT_ID" Type="Int32" Nullable="false" />
+          <Property Name="PULPIT_ID" Type="Int32" Nullable="false" />
+          <Property Name="SUBJECT_TITLE" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="COUNT_TIME" Type="Int32" Nullable="false" />
+          <Property Name="TYPE_CONTROL" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TEACHER_ID" Type="Int32" />
+          <NavigationProperty Name="PULPIT" Relationship="Self.FK_SUBJECT_PULPIT" FromRole="SUBJECT" ToRole="PULPIT" />
+          <NavigationProperty Name="TEACHER" Relationship="Self.FK_SUBJECT_TEACHER" FromRole="SUBJECT" ToRole="TEACHER" />
+        </EntityType>
+        <EntityType Name="TEACHER">
+          <Key>
+            <PropertyRef Name="TEACHER_ID" />
+          </Key>
+          <Property Name="TEACHER_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PULPIT_ID" Type="Int32" />
+          <Property Name="SURNAME_TEACHER" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NAME_TEACHER" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PATRONYMIC_TEACHER" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="BIRTHDATE_TEACHER" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="WORKDATE_TEACHER" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="TEACHER_WORK" Type="Int32" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="TEACHER_TITLE" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="GENDER_TEACHER" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ADRESS_TEACHER" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CITY_TEACHER" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TELEPHONE_TEACHER" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="PULPIT" Relationship="Self.FK__TEACHER__TEACHER__3A81B327" FromRole="TEACHER" ToRole="PULPIT" />
+          <NavigationProperty Name="SUBJECT" Relationship="Self.FK_SUBJECT_TEACHER" FromRole="TEACHER" ToRole="SUBJECT" />
+        </EntityType>
+        <Association Name="FK_GROUPP_PULPIT">
+          <End Role="PULPIT" Type="Self.PULPIT" Multiplicity="1" />
+          <End Role="GROUPP" Type="Self.GROUPP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PULPIT">
+              <PropertyRef Name="PULPIT_ID" />
+            </Principal>
+            <Dependent Role="GROUPP">
+              <PropertyRef Name="PULPIT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_REPORTCART_GROUPP">
+          <End Role="GROUPP" Type="Self.GROUPP" Multiplicity="1" />
+          <End Role="REPORTCART" Type="Self.REPORTCART" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPP">
+              <PropertyRef Name="GROUP_ID" />
+            </Principal>
+            <Dependent Role="REPORTCART">
+              <PropertyRef Name="GROUP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_STUDENT_GROUPP">
+          <End Role="GROUPP" Type="Self.GROUPP" Multiplicity="0..1" />
+          <End Role="STUDENT" Type="Self.STUDENT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPP">
+              <PropertyRef Name="GROUP_ID" />
+            </Principal>
+            <Dependent Role="STUDENT">
+              <PropertyRef Name="GROUP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TEACHER__TEACHER__3A81B327">
+          <End Role="PULPIT" Type="Self.PULPIT" Multiplicity="0..1" />
+          <End Role="TEACHER" Type="Self.TEACHER" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PULPIT">
+              <PropertyRef Name="PULPIT_ID" />
+            </Principal>
+            <Dependent Role="TEACHER">
+              <PropertyRef Name="PULPIT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_REPORTCART_PULPIT">
+          <End Role="PULPIT" Type="Self.PULPIT" Multiplicity="1" />
+          <End Role="REPORTCART" Type="Self.REPORTCART" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PULPIT">
+              <PropertyRef Name="PULPIT_ID" />
+            </Principal>
+            <Dependent Role="REPORTCART">
+              <PropertyRef Name="PULPIT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SUBJECT_PULPIT">
+          <End Role="PULPIT" Type="Self.PULPIT" Multiplicity="1" />
+          <End Role="SUBJECT" Type="Self.SUBJECT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PULPIT">
+              <PropertyRef Name="PULPIT_ID" />
+            </Principal>
+            <Dependent Role="SUBJECT">
+              <PropertyRef Name="PULPIT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_REPORTCART_STUDENT1">
+          <End Role="STUDENT" Type="Self.STUDENT" Multiplicity="1" />
+          <End Role="REPORTCART" Type="Self.REPORTCART" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT">
+              <PropertyRef Name="STUDENT_ID" />
+            </Principal>
+            <Dependent Role="REPORTCART">
+              <PropertyRef Name="STUDENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SUBJECT_TEACHER">
+          <End Role="TEACHER" Type="Self.TEACHER" Multiplicity="0..1" />
+          <End Role="SUBJECT" Type="Self.SUBJECT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEACHER">
+              <PropertyRef Name="TEACHER_ID" />
+            </Principal>
+            <Dependent Role="SUBJECT">
+              <PropertyRef Name="TEACHER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="STUDENT_PERFORMANCEEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="GROUPP" EntityType="Self.GROUPP" />
+          <EntitySet Name="PULPIT" EntityType="Self.PULPIT" />
+          <EntitySet Name="REPORTCART" EntityType="Self.REPORTCART" />
+          <EntitySet Name="STUDENT" EntityType="Self.STUDENT" />
+          <EntitySet Name="SUBJECT" EntityType="Self.SUBJECT" />
+          <EntitySet Name="TEACHER" EntityType="Self.TEACHER" />
+          <AssociationSet Name="FK_GROUPP_PULPIT" Association="Self.FK_GROUPP_PULPIT">
+            <End Role="PULPIT" EntitySet="PULPIT" />
+            <End Role="GROUPP" EntitySet="GROUPP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_REPORTCART_GROUPP" Association="Self.FK_REPORTCART_GROUPP">
+            <End Role="GROUPP" EntitySet="GROUPP" />
+            <End Role="REPORTCART" EntitySet="REPORTCART" />
+          </AssociationSet>
+          <AssociationSet Name="FK_STUDENT_GROUPP" Association="Self.FK_STUDENT_GROUPP">
+            <End Role="GROUPP" EntitySet="GROUPP" />
+            <End Role="STUDENT" EntitySet="STUDENT" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TEACHER__TEACHER__3A81B327" Association="Self.FK__TEACHER__TEACHER__3A81B327">
+            <End Role="PULPIT" EntitySet="PULPIT" />
+            <End Role="TEACHER" EntitySet="TEACHER" />
+          </AssociationSet>
+          <AssociationSet Name="FK_REPORTCART_PULPIT" Association="Self.FK_REPORTCART_PULPIT">
+            <End Role="PULPIT" EntitySet="PULPIT" />
+            <End Role="REPORTCART" EntitySet="REPORTCART" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SUBJECT_PULPIT" Association="Self.FK_SUBJECT_PULPIT">
+            <End Role="PULPIT" EntitySet="PULPIT" />
+            <End Role="SUBJECT" EntitySet="SUBJECT" />
+          </AssociationSet>
+          <AssociationSet Name="FK_REPORTCART_STUDENT1" Association="Self.FK_REPORTCART_STUDENT1">
+            <End Role="STUDENT" EntitySet="STUDENT" />
+            <End Role="REPORTCART" EntitySet="REPORTCART" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SUBJECT_TEACHER" Association="Self.FK_SUBJECT_TEACHER">
+            <End Role="TEACHER" EntitySet="TEACHER" />
+            <End Role="SUBJECT" EntitySet="SUBJECT" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище STUDENT_PERFORMANCEModelContainer" CdmEntityContainer="STUDENT_PERFORMANCEEntities">
+          <EntitySetMapping Name="GROUPP">
+            <EntityTypeMapping TypeName="STUDENT_PERFORMANCEModel.GROUPP">
+              <MappingFragment StoreEntitySet="GROUPP">
+                <ScalarProperty Name="GROUP_ID" ColumnName="GROUP_ID" />
+                <ScalarProperty Name="GROUP_TITLE" ColumnName="GROUP_TITLE" />
+                <ScalarProperty Name="GROUP_DATE" ColumnName="GROUP_DATE" />
+                <ScalarProperty Name="COUNT_STUDENT" ColumnName="COUNT_STUDENT" />
+                <ScalarProperty Name="PULPIT_ID" ColumnName="PULPIT_ID" />
+                <ScalarProperty Name="COURSE" ColumnName="COURSE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PULPIT">
+            <EntityTypeMapping TypeName="STUDENT_PERFORMANCEModel.PULPIT">
+              <MappingFragment StoreEntitySet="PULPIT">
+                <ScalarProperty Name="PULPIT_ID" ColumnName="PULPIT_ID" />
+                <ScalarProperty Name="PULPIT_NAME" ColumnName="PULPIT_NAME" />
+                <ScalarProperty Name="ROOM_NUMBER" ColumnName="ROOM_NUMBER" />
+                <ScalarProperty Name="TELEPHONE" ColumnName="TELEPHONE" />
+                <ScalarProperty Name="COUNT_TEACHER" ColumnName="COUNT_TEACHER" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REPORTCART">
+            <EntityTypeMapping TypeName="STUDENT_PERFORMANCEModel.REPORTCART">
+              <MappingFragment StoreEntitySet="REPORTCART">
+                <ScalarProperty Name="REPORTCART_ID" ColumnName="REPORTCART_ID" />
+                <ScalarProperty Name="PULPIT_ID" ColumnName="PULPIT_ID" />
+                <ScalarProperty Name="STUDENT_ID" ColumnName="STUDENT_ID" />
+                <ScalarProperty Name="GROUP_ID" ColumnName="GROUP_ID" />
+                <ScalarProperty Name="ACADEMIC_YEAR" ColumnName="ACADEMIC_YEAR" />
+                <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
+                <ScalarProperty Name="GRADE" ColumnName="GRADE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="STUDENT">
+            <EntityTypeMapping TypeName="STUDENT_PERFORMANCEModel.STUDENT">
+              <MappingFragment StoreEntitySet="STUDENT">
+                <ScalarProperty Name="STUDENT_ID" ColumnName="STUDENT_ID" />
+                <ScalarProperty Name="SURNAME_STUDENT" ColumnName="SURNAME_STUDENT" />
+                <ScalarProperty Name="NAME_STUDENT" ColumnName="NAME_STUDENT" />
+                <ScalarProperty Name="PATRONYMIC_STUDENT" ColumnName="PATRONYMIC_STUDENT" />
+                <ScalarProperty Name="BIRTHDATE_STUDENT" ColumnName="BIRTHDATE_STUDENT" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="ADRESS_STUDENT" ColumnName="ADRESS_STUDENT" />
+                <ScalarProperty Name="GROUP_ID" ColumnName="GROUP_ID" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="TELEPHONE_STUDENT" ColumnName="TELEPHONE_STUDENT" />
+                <ScalarProperty Name="PhotoPath" ColumnName="PhotoPath" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SUBJECT">
+            <EntityTypeMapping TypeName="STUDENT_PERFORMANCEModel.SUBJECT">
+              <MappingFragment StoreEntitySet="SUBJECT">
+                <ScalarProperty Name="SUBJECT_ID" ColumnName="SUBJECT_ID" />
+                <ScalarProperty Name="PULPIT_ID" ColumnName="PULPIT_ID" />
+                <ScalarProperty Name="SUBJECT_TITLE" ColumnName="SUBJECT_TITLE" />
+                <ScalarProperty Name="COUNT_TIME" ColumnName="COUNT_TIME" />
+                <ScalarProperty Name="TYPE_CONTROL" ColumnName="TYPE_CONTROL" />
+                <ScalarProperty Name="TEACHER_ID" ColumnName="TEACHER_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TEACHER">
+            <EntityTypeMapping TypeName="STUDENT_PERFORMANCEModel.TEACHER">
+              <MappingFragment StoreEntitySet="TEACHER">
+                <ScalarProperty Name="TEACHER_ID" ColumnName="TEACHER_ID" />
+                <ScalarProperty Name="PULPIT_ID" ColumnName="PULPIT_ID" />
+                <ScalarProperty Name="SURNAME_TEACHER" ColumnName="SURNAME_TEACHER" />
+                <ScalarProperty Name="NAME_TEACHER" ColumnName="NAME_TEACHER" />
+                <ScalarProperty Name="PATRONYMIC_TEACHER" ColumnName="PATRONYMIC_TEACHER" />
+                <ScalarProperty Name="BIRTHDATE_TEACHER" ColumnName="BIRTHDATE_TEACHER" />
+                <ScalarProperty Name="WORKDATE_TEACHER" ColumnName="WORKDATE_TEACHER" />
+                <ScalarProperty Name="TEACHER_WORK" ColumnName="TEACHER_WORK" />
+                <ScalarProperty Name="TEACHER_TITLE" ColumnName="TEACHER_TITLE" />
+                <ScalarProperty Name="GENDER_TEACHER" ColumnName="GENDER_TEACHER" />
+                <ScalarProperty Name="ADRESS_TEACHER" ColumnName="ADRESS_TEACHER" />
+                <ScalarProperty Name="CITY_TEACHER" ColumnName="CITY_TEACHER" />
+                <ScalarProperty Name="TELEPHONE_TEACHER" ColumnName="TELEPHONE_TEACHER" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

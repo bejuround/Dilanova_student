@@ -1,0 +1,112 @@
+﻿<Page x:Class="Dilanova_student.StudentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Dilanova_student"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="StudentPage" FontFamily="Tw Cen MT" IsVisibleChanged="Page_IsVisibleChanged">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="auto"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <StackPanel Margin="10" Orientation="Horizontal">
+                <TextBlock Text="Введите название для поиска " TextAlignment="Right"
+                   Width="300" FontSize="20"></TextBlock>
+                <TextBox Name="TBoxSearch" TextChanged="TBoxSearch_TextChanged" 
+                 Width="300" FontSize="15"></TextBox>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left">
+                <TextBlock Text="         Пол:"/>
+                <ComboBox Name="FiltrBox" Width="100" SelectionChanged="FiltrBox_SelectionChanged">
+                    <ComboBoxItem Content="Все"/>
+                    <ComboBoxItem Content="Жен"/>
+                    <ComboBoxItem Content="Муж"/>
+                </ComboBox>
+            </StackPanel>
+        </WrapPanel>
+        <StackPanel Grid.Row="1" Orientation="Vertical" Margin="5">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Name="TBCount" FontSize="20" Height="25" VerticalAlignment="Center"></TextBlock>
+                <TextBlock Text=" из " FontSize="20" VerticalAlignment="Center"/>
+                <TextBlock Name="TBAllRecords" FontSize="20" Height="25" VerticalAlignment="Center"></TextBlock>
+            </StackPanel>
+
+            <TextBlock Text="№ группы " TextAlignment="Center" FontSize="20"></TextBlock>
+            <RadioButton Name="RButtonUp" Content="По возрастанию " GroupName="Sort"
+                 Width="300" FontSize="20" Checked="RButtonUp_Checked"></RadioButton>
+            <RadioButton Content="По убыванию " GroupName="Sort"
+                 Width="300" FontSize="20" Checked="RButtonDown_Checked"
+                 Name="RButtonDown"></RadioButton>
+        </StackPanel>
+
+        <Button Content="Добавить" Name="AddButton" Click="AddButton_Click" 
+        HorizontalAlignment="Right" VerticalAlignment="Bottom"></Button>
+
+        <ListView Name="StudentListView" Grid.Row="2">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid >
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition></ColumnDefinition>
+                            <ColumnDefinition></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="50"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Image Width="200" Grid.Column="0" Grid.RowSpan="6" Stretch="UniformToFill" HorizontalAlignment="Center">
+                            <Image.Source>
+                                <Binding Path="PhotoPath">
+                                    <Binding.TargetNullValue>
+                                        <ImageSource>
+                                           Клиенты/picture.png
+                                        </ImageSource>
+                                    </Binding.TargetNullValue>
+                                </Binding>
+                            </Image.Source>
+                        </Image>
+                        <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="1">
+                            <TextBlock Text="ID: " FontSize="20"></TextBlock>
+                            <TextBlock Text="{Binding STUDENT_ID}" FontSize="20"/>
+                            <TextBlock Text=" "/>
+                            <TextBlock Text="{Binding SURNAME_STUDENT}" FontSize="20"/>
+                            <TextBlock Text=" "/>
+                            <TextBlock Text="{Binding NAME_STUDENT}" FontSize="20"/>
+                            <TextBlock Text="   Номер группы:" FontSize="20"/>
+                            <TextBlock Text="{Binding GROUP_ID}" FontSize="20"/>
+
+
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Grid.Column="1" Grid.Row="1">
+                            <TextBlock Text="Дата рождения:" FontSize="20" Margin="5"/>
+                            <TextBlock Text="{Binding BIRTHDATE_STUDENT,StringFormat='{}{0:dd.MM.yyyy}'}" FontSize="20"  Margin="5"></TextBlock>
+                  
+                            <TextBlock Text="{Binding GENDER, StringFormat=Пол: {0}}" FontSize="20" Margin="5" ></TextBlock>
+                            <TextBlock Text=" Телефон:" FontSize="20" Margin="5"></TextBlock>
+                            <TextBlock Text="{Binding TELEPHONE_STUDENT }" FontSize="20" Margin="5"></TextBlock>
+                        </StackPanel>
+                      
+                        <StackPanel Grid.Column="1" Grid.Row="3" Orientation="Horizontal">
+                            <Button Name="EditButton" Content="редактировать" Margin="2" Click="EditButton_Click"></Button>
+                            <Button Name="DeleteButton" Content="удалить" Margin="2" Click="DeleteButton_Click"></Button>
+                        </StackPanel>
+
+
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>
