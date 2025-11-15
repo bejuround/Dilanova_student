@@ -15,8 +15,6 @@ namespace Dilanova_student
     
     public partial class STUDENT_PERFORMANCEEntities : DbContext
     {
-
-
         public static STUDENT_PERFORMANCEEntities _context;
         public static STUDENT_PERFORMANCEEntities GetContext()
         {

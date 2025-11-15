@@ -11,6 +11,7 @@ namespace Dilanova_student
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
     
     public partial class STUDENT
     {
